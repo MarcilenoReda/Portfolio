@@ -9,7 +9,7 @@ const Footer: React.FC = () => {
           <div>
             <a href="#" className="text-[#f1f1f1] text-xl font-bold flex items-center mb-4">
               <Code className="text-[#2563eb] mr-2" />
-              <span>Marcelino Reda</span>
+              <span>Marcileno Reda</span>
             </a>
             <p className="text-gray-400 mb-4">
               Full-stack developer passionate about creating exceptional digital experiences.
@@ -72,7 +72,7 @@ const Footer: React.FC = () => {
         
         <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-500 text-sm">
-            &copy; {new Date().getFullYear()} Marcelino Reda. All rights reserved.
+            &copy; {new Date().getFullYear()} Marcileno Reda. All rights reserved.
           </p>
           <div className="flex space-x-4 mt-4 md:mt-0">
             <a href="#" className="text-gray-500 hover:text-gray-300 text-sm">Privacy Policy</a>

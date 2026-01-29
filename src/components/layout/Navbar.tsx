@@ -44,7 +44,7 @@ const Navbar: React.FC = () => {
           }}
         >
           <Code className="text-[#2563eb] mr-2" />
-          <span>Marcelino</span>
+          <span>Marcileno</span>
         </a>
         
         {/* Desktop Navigation */}

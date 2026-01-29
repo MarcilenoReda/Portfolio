@@ -16,7 +16,7 @@ const HeroSection: React.FC = () => {
 
       <div className="max-w-4xl mx-auto text-center">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-[#f1f1f1] mb-6 animate-fadeIn">
-          Marcelino Reda
+          Marcileno Reda
         </h1>
         <p className="text-xl md:text-2xl text-gray-300 mb-10 animate-fadeIn animation-delay-200">
           Full-stack Developer | Founder of JoyCoders

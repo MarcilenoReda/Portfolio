@@ -63,7 +63,7 @@ const AboutSection: React.FC = () => {
               <div className="absolute inset-0 flex items-center justify-center">
                 <img 
                   src={AboutImg}
-                  alt="Marcelino Reda"
+                  alt="Marcileno Reda"
                   className="w-full h-full object-cover"
                 />
               </div>
