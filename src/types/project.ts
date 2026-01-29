@@ -6,5 +6,6 @@ export interface Project {
   image_url?: string | null;
   code_url?: string | null;
   live_url?: string | null;
+  display_order?: number | null;
   created_at?: string;
 }

@@ -6,6 +6,7 @@ import RequireAdmin from './admin/RequireAdmin';
 import Login from './admin/Login';
 import ProjectsList from './admin/ProjectsList';
 import ProjectForm from './admin/ProjectForm';
+import ProjectsPage from './pages/ProjectsPage';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/admin/login" element={<Login />} />
+        <Route path="/projects" element={<ProjectsPage />} />
         <Route
           path="/admin"
           element={

@@ -10,6 +10,23 @@ const parseTech = (val: string) =>
     .map((s) => s.trim())
     .filter(Boolean);
 
+const sanitizeFileName = (fileName: string) => {
+  const trimmed = fileName.trim();
+  const dotIndex = trimmed.lastIndexOf('.');
+  const base = dotIndex >= 0 ? trimmed.slice(0, dotIndex) : trimmed;
+  const ext = dotIndex >= 0 ? trimmed.slice(dotIndex + 1) : '';
+
+  const normalizedBase = base.normalize('NFKD').replace(/[^\w-]+/g, '-');
+  const sanitizedBase = normalizedBase.replace(/-+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+
+  const normalizedExt = ext.normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '');
+  const sanitizedExt = normalizedExt.toLowerCase();
+
+  const safeBase = sanitizedBase || 'file';
+
+  return sanitizedExt ? `${safeBase}.${sanitizedExt}` : safeBase;
+};
+
 const ProjectForm: React.FC = () => {
   const { id } = useParams();
   const isEdit = Boolean(id && id !== 'new');
@@ -22,6 +39,7 @@ const ProjectForm: React.FC = () => {
     image_url: '',
     code_url: '',
     live_url: '',
+    display_order: null,
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +55,11 @@ const ProjectForm: React.FC = () => {
         .eq('id', id)
         .maybeSingle();
       if (error) setError(error.message);
-      if (data) setForm(data as Project);
+      if (data)
+        setForm({
+          ...(data as Project),
+          display_order: (data as Project).display_order ?? null,
+        });
       setLoading(false);
     };
     load();
@@ -45,6 +67,12 @@ const ProjectForm: React.FC = () => {
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    if (name === 'display_order') {
+      const parsed = value === '' ? null : Number(value);
+      if (Number.isNaN(parsed)) return;
+      setForm((f) => ({ ...f, display_order: parsed }));
+      return;
+    }
     setForm((f) => ({ ...f, [name]: value }));
   };
 
@@ -56,7 +84,8 @@ const ProjectForm: React.FC = () => {
     let image_url = form.image_url || '';
     const file = fileRef.current?.files?.[0];
     if (file) {
-      const filePath = `${Date.now()}_${file.name}`;
+      const safeName = sanitizeFileName(file.name);
+      const filePath = `${Date.now()}_${safeName}`;
       const { error: upErr } = await supabase.storage.from(PROJECTS_BUCKET).upload(filePath, file, {
         cacheControl: '3600',
         upsert: false,
@@ -77,6 +106,7 @@ const ProjectForm: React.FC = () => {
       image_url,
       code_url: form.code_url ?? '',
       live_url: form.live_url ?? '',
+      display_order: form.display_order ?? null,
     };
 
     if (isEdit && id) {
@@ -126,6 +156,19 @@ const ProjectForm: React.FC = () => {
             onChange={onChange}
             className="w-full bg-[#1a1a1a] border-0 rounded-md py-2.5 px-3 text-gray-100 focus:ring-2 focus:ring-blue-600 focus:outline-none"
           />
+        </div>
+        <div>
+          <label className="block text-sm text-gray-300 mb-1">Display Order</label>
+          <input
+            name="display_order"
+            type="number"
+            min={1}
+            step={1}
+            value={form.display_order ?? ''}
+            onChange={onChange}
+            className="w-full bg-[#1a1a1a] border-0 rounded-md py-2.5 px-3 text-gray-100 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+          />
+          <p className="text-xs text-gray-500 mt-1">Lower numbers appear first. Leave empty to place the project at the end.</p>
         </div>
         <div>
           <label className="block text-sm text-gray-300 mb-1">Code URL</label>
